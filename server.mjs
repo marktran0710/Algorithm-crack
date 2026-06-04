@@ -1,6 +1,6 @@
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
-import { extname, join, normalize } from "node:path";
+import { extname, join, normalize, sep } from "node:path";
 
 const port = Number(process.env.PORT || 5500);
 const host = "127.0.0.1";
@@ -16,10 +16,31 @@ const types = {
 
 createServer((request, response) => {
   const url = new URL(request.url || "/", `http://${host}:${port}`);
-  const requestedPath = url.pathname === "/" ? "/index.html" : decodeURIComponent(url.pathname);
-  const filePath = normalize(join(root, requestedPath));
+  if (url.pathname === "/") {
+    response.writeHead(302, { location: "/hautran/" });
+    response.end();
+    return;
+  }
 
-  if (!filePath.startsWith(root) || !existsSync(filePath) || !statSync(filePath).isFile()) {
+  const requestedPath = decodeURIComponent(url.pathname);
+  let filePath = normalize(join(root, requestedPath));
+
+  if (!filePath.startsWith(root + sep) && filePath !== root) {
+    response.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
+    response.end("Not found");
+    return;
+  }
+
+  if (existsSync(filePath) && statSync(filePath).isDirectory()) {
+    if (!url.pathname.endsWith("/")) {
+      response.writeHead(302, { location: `${url.pathname}/` });
+      response.end();
+      return;
+    }
+    filePath = join(filePath, "index.html");
+  }
+
+  if (!existsSync(filePath) || !statSync(filePath).isFile()) {
     response.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
     response.end("Not found");
     return;
