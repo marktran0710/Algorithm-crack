@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Algorithm Crack</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar" aria-label="Course navigation">
+      <div class="brand">
+        <span class="brand-mark">AC</span>
+        <div>
+          <strong>Algorithm Crack</strong>
+          <span>Step by step for busy people</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="topicNav" aria-label="Algorithm topics"></nav>
+
+      <section class="study-card">
+        <div>
+          <span class="eyebrow">Today</span>
+          <h2>25 minute plan</h2>
+        </div>
+        <ol>
+          <li>Read the idea</li>
+          <li>Trace the example</li>
+          <li>Solve one small task</li>
+        </ol>
+      </section>
+    </aside>
+
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">Guided lesson mode</span>
+          <h1>Pick a topic. Read one idea. Watch it run.</h1>
+        </div>
+        <div class="progress-panel" aria-live="polite">
+          <span id="progressText">0 of 0 complete</span>
+          <div class="progress-track" aria-hidden="true">
+            <span id="progressBar"></span>
+          </div>
+        </div>
+      </header>
+
+      <section class="hero-grid">
+        <article class="lesson-panel">
+          <div class="lesson-heading">
+            <div>
+              <span class="eyebrow" id="lessonLevel">Start here</span>
+              <h2 id="lessonTitle">Topic title</h2>
+            </div>
+            <button class="complete-button" id="completeButton" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+              <span>Mark done</span>
+            </button>
+          </div>
+
+          <p class="lesson-summary" id="lessonSummary"></p>
+
+          <div class="concept-strip" id="conceptStrip" aria-label="Lesson concepts"></div>
+
+          <section class="detail-panel" aria-label="Detailed explanation">
+            <div>
+              <span class="eyebrow">Mental model</span>
+              <p id="mentalModelText"></p>
+            </div>
+            <div>
+              <span class="eyebrow">Why it works</span>
+              <p id="whyWorksText"></p>
+            </div>
+            <div>
+              <span class="eyebrow">Tiny example</span>
+              <p id="exampleText"></p>
+            </div>
+          </section>
+
+          <section class="focus-card" aria-label="How to use this lesson">
+            <strong>Do this in order</strong>
+            <span>1. Read the steps</span>
+            <span>2. Press Next step</span>
+            <span>3. Try the practice</span>
+          </section>
+
+          <div class="step-layout">
+            <section>
+              <h3>Plain English steps</h3>
+              <ol class="step-list" id="stepList"></ol>
+            </section>
+            <section>
+              <h3>Watch out for</h3>
+              <p id="mistakeText"></p>
+            </section>
+          </div>
+
+          <div class="lesson-actions">
+            <button class="secondary-button" id="prevTopic" type="button">Previous topic</button>
+            <button class="text-button" id="nextTopic" type="button">Next topic</button>
+          </div>
+        </article>
+
+        <aside class="visual-panel" aria-label="Algorithm visualizer">
+          <div class="visual-header">
+            <div>
+              <span class="eyebrow" id="traceLabel">Step 1</span>
+              <h2 id="visualTitle">How it moves</h2>
+            </div>
+          </div>
+          <div class="algorithm-visual" id="algorithmVisual"></div>
+          <p id="traceText"></p>
+          <div class="trace-controls" aria-label="Visual step controls">
+            <button class="secondary-button" id="prevTrace" type="button">Back</button>
+            <div class="step-dots" id="stepDots" aria-label="Visual step position"></div>
+            <button class="text-button" id="nextTrace" type="button">Next step</button>
+          </div>
+          <h3>What changes inside</h3>
+          <div class="runtime-grid" id="runtimeGrid" aria-label="Runtime state"></div>
+        </aside>
+      </section>
+
+      <section class="learning-grid" aria-label="Practice and roadmap">
+        <article class="practice-panel">
+          <div class="section-heading">
+            <span class="eyebrow">Practice</span>
+            <h2>One small challenge</h2>
+          </div>
+          <p id="practicePrompt"></p>
+          <div class="code-box" id="pseudoCode"></div>
+        </article>
+
+        <article class="schedule-panel">
+          <div class="section-heading">
+            <span class="eyebrow">Roadmap</span>
+            <h2>Learn in layers</h2>
+          </div>
+          <div class="roadmap">
+            <div><strong>Week 1</strong><span>Arrays, strings, time complexity</span></div>
+            <div><strong>Week 2</strong><span>Two pointers, hash maps, sorting</span></div>
+            <div><strong>Week 3</strong><span>Stacks, queues, linked lists</span></div>
+            <div><strong>Week 4</strong><span>Trees, recursion, binary search</span></div>
+            <div><strong>Week 5+</strong><span>Graphs, dynamic programming, review</span></div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
